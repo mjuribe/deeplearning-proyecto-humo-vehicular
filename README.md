@@ -1,8 +1,13 @@
 # Detección de emisiones visibles de vehículos con deep learning
 
-Proyecto final del curso de Deep Learning (maestría). Comparamos dos detectores de objetos, **YOLO11s** (CNN de una etapa) y **RT-DETR-L** (detector basado en transformers), para detectar y clasificar el humo visible que emiten los vehículos, usando dos datasets públicos de Roboflow.
+Proyecto final del curso de Deep Learning. Comparamos dos detectores de objetos, **YOLO11s** (CNN de una etapa) y **RT-DETR-L** (detector basado en transformers), para detectar y clasificar el humo visible que emiten los vehículos, usando dos datasets públicos de Roboflow.
 
-**Equipo:** María José, Andrés, Isaac, Bryan y Juan.
+**Equipo:** 
+| Andrés Stevens Arrieta Muñoz     |
+| Isaac Mesa Maya      | 
+| María José Uribe Henao     | 
+| Brayan Valencia Quintero     | 
+| Juan Castillo Pedreros   | 
 
 > El modelo detecta **humo visible**, no gases. El humo negro o gris se asocia con material particulado de motores diésel mal calibrados; el blanco puede ser vapor de agua, aceite quemado o humo de llantas.
 
@@ -39,18 +44,44 @@ Las imágenes no están en este repositorio. En [`datos/README.md`](datos/README
 | YOLO11s | 4 | 0,531 | 0,282 | 0,465 | 0,591 | 0,520 | 10,0 |
 | RT-DETR-L | 4 | 0,568 | 0,319 | 0,567 | 0,561 | 0,564 | 43,0 |
 | YOLO11s | 3 | 0,571 | 0,289 | 0,579 | 0,568 | 0,573 | 10,7 |
-| RT-DETR-L | 3 | _pendiente_ | | | | | |
+| RT-DETR-L (color suave) | 3 | _pendiente de evaluar en test_ | | | | | 43,8 |
 
-### Dataset B (test: 54 imágenes)
+### Dataset A: comparación de corridas en valid (140 imágenes)
 
-| Modelo | mAP@50 | No Emission | White-Car-Emissions | Black-Cars-emissions |
-|---|---|---|---|---|
-| YOLO11s | 0,735 | 0,870 | 0,666 | 0,669 |
-| RT-DETR-L | _pendiente_ | | | |
+Mejor época de cada corrida en valid, que es lo que se usó para decidir qué configuración se queda.
+
+| Corrida | Clases | Color suave | valid mAP@50 | valid mAP@50-95 | Mejor época / épocas | Entrenamiento |
+|---|---|---|---|---|---|---|
+| YOLO11s | 3 | No | 0,568 | 0,309 | — / 68 | 20 min |
+| YOLO11s | 3 | Sí | 0,533 | 0,293 | — / 53 | 16 min |
+| RT-DETR-L | 4 | No | 0,531 | 0,285 | 50 / 70 | 65 min |
+| RT-DETR-L | 3 | Sí | 0,570 | 0,310 | 50 / 70 | 66 min |
+
+El RT-DETR-L de 3 clases se entrenó con la aumentación de color reducida, a diferencia del YOLO11s de 3 clases, que la usa normal. Para RT-DETR-L no se probó la variante de 3 clases sin color suave.
+
+### Dataset B (test: 54 imágenes, 88 cajas)
+
+| Modelo | mAP@50 | mAP@50-95 | Precisión | Recall | F1 | ms/imagen (T4) | Entrenamiento |
+|---|---|---|---|---|---|---|---|
+| YOLO11s | 0,735 | 0,386 | 0,735 | 0,696 | 0,715 | — | 100 épocas máx., `patience=20` |
+| RT-DETR-L | 0,732 | 0,432 | 0,726 | 0,692 | 0,709 | 44,0 | 31 min, 100 épocas (mejor: 97) |
+
+Los valores globales de YOLO11s son el promedio de sus métricas por clase, que es como los calcula Ultralytics.
+
+**YOLO11s por clase en test:**
+
+| Clase | Precisión | Recall | mAP@50 | mAP@50-95 | Cajas en test |
+|---|---|---|---|---|---|
+| No Emission | 0,775 | 0,875 | 0,870 | 0,630 | 40 |
+| White-Car-Emissions | 0,681 | 0,548 | 0,666 | 0,246 | 39 |
+| Black-Cars-emissions | 0,749 | 0,663 | 0,669 | 0,282 | 9 |
+
+**RT-DETR-L, matriz de confusión en test** (confianza 0,25): acierta 39 de 40 No Emission, 30 de 39 White-Car-Emissions y 5 de 9 Black-Cars-emissions. La mayoría de sus errores son detecciones sobre el fondo (62 cajas White-Car-Emissions, 24 No Emission y 17 Black-Cars-emissions donde no había objeto etiquetado).
 
 ### Hallazgos
 
-- **RT-DETR-L es algo más preciso; YOLO11s es unas 4 veces más rápido** (10 ms frente a 43 ms por imagen). Con 139 imágenes de test, diferencias de 3 a 4 puntos son indicativas, no concluyentes.
+- **RT-DETR-L ubica mejor las cajas; YOLO11s es unas 4 veces más rápido** (10 ms frente a 44 ms por imagen). En los dos datasets, RT-DETR-L tiene mejor mAP@50-95 (A: 0,319 frente a 0,282; B: 0,432 frente a 0,386), mientras que el mAP@50 queda parejo o con ventajas pequeñas. Con tests de 139 y 54 imágenes, diferencias de 3 a 4 puntos son indicativas, no concluyentes.
+- **RT-DETR-L en el dataset B no llegó a parar:** su mejor época fue la 97 de 100, así que probablemente se beneficiaría de entrenar más.
 - **El color del humo es la parte difícil.** GreySmoke fue la peor clase con los dos modelos. Juntarla con BlackSmoke subió el mAP@50 de YOLO11s en 4 puntos y la precisión en 11, pero desplazó la confusión: el 39 % del humo blanco pasó a clasificarse como oscuro.
 - **Los resultados de A y B no son comparables entre sí.** B detecta vehículos, que tienen bordes claros y que el modelo ya sabe encontrar desde el preentrenamiento; A detecta nubes, que no tienen bordes definidos.
 
@@ -73,7 +104,9 @@ Las imágenes no están en este repositorio. En [`datos/README.md`](datos/README
 │   ├── 01_preparar_dataset_A.ipynb       # versiones, conteo, fugas, re-partición, zip final
 │   ├── 02_revisar_fugas_dataset_B.ipynb  # revisión de fugas del dataset B
 │   ├── 03_entrenar_detector.ipynb        # YOLO11s / YOLO11m / RT-DETR-L en A o B
-│   └── 04_dsB_yolo11s_entrenamiento.ipynb  # YOLO11s en el dataset B
+│   ├── 04_dsB_yolo11s_entrenamiento.ipynb  # YOLO11s en el dataset B
+│   ├── 06_dsB_RTDETR_L_entrenamiento.ipynb # RT-DETR-L en el dataset B (Kaggle)
+│   └── 08_dsA_3_Clases_RTDETR_L_entrenamiento.ipynb  # RT-DETR-L con 3 clases en el dataset A
 └── resultados/
     ├── README.md
     └── figuras/                          # curvas, matrices de confusión, predicciones
@@ -85,18 +118,14 @@ Todo corre en Google Colab con GPU T4.
 
 1. **Preparar el dataset A:** `notebooks/01_preparar_dataset_A.ipynb`. Se necesita una cuenta de Roboflow; la API key se pide al ejecutar y no se guarda en el notebook.
 2. **Revisar el dataset B:** `notebooks/02_revisar_fugas_dataset_B.ipynb`.
-3. **Entrenar y evaluar:** `notebooks/03_entrenar_detector.ipynb`. Se elige el modelo y el dataset en la celda de configuración:
+3. **Entrenar y evaluar:**  Se elige el modelo y el dataset en la celda de configuración:
    ```python
    MODELO = "yolo11s"          # o "rtdetr-l"
    DATASET = "dsA"             # o "dsB"
    JUNTAR_GRIS_NEGRO = True    # variante de 3 clases (solo dataset A)
    EVALUAR_EN_TEST = False     # True solo para la configuración final
    ```
-4. Las rutas de los notebooks apuntan a la unidad compartida de Google Drive del equipo; hay que ajustarlas a la carpeta propia.
 
-## Pesos de los modelos
-
-Los archivos `best.pt` no se suben al repositorio por su tamaño (unos 19 MB para YOLO11s y unos 66 MB para RT-DETR-L). Están en la sección **Releases** del repositorio.
 
 ## Atribución
 
