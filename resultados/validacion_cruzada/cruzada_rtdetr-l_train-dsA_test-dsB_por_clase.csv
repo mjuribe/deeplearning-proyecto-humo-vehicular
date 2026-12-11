@@ -1,0 +1,4 @@
+clase,precision,recall,F1,mAP50,mAP50-95
+NoSmoke,0.011,0.111,0.021,0.008,0.003
+WhiteSmoke,0.0,0.0,0.0,0.016,0.011
+GreySmoke,0.192,0.103,0.134,0.055,0.021

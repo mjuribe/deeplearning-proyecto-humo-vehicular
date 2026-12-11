@@ -1,0 +1,13 @@
+clase,precision,recall,F1,mAP50,mAP50-95,clase_unificada,experimento,modelo,direccion
+NoSmoke,0.729,0.875,0.796,0.905,0.653,NoSmoke,yolo11s (dsA → dsB),yolo11s,dsA → dsB
+WhiteSmoke,0.191,0.051,0.081,0.087,0.025,WhiteSmoke,yolo11s (dsA → dsB),yolo11s,dsA → dsB
+BlackSmoke,0.327,0.222,0.265,0.217,0.065,BlackSmoke,yolo11s (dsA → dsB),yolo11s,dsA → dsB
+NoSmoke,0.636,0.925,0.754,0.816,0.611,NoSmoke,rtdetr-l (dsA → dsB),rtdetr-l,dsA → dsB
+WhiteSmoke,0.314,0.2,0.245,0.134,0.043,WhiteSmoke,rtdetr-l (dsA → dsB),rtdetr-l,dsA → dsB
+BlackSmoke,0.426,0.222,0.292,0.229,0.102,BlackSmoke,rtdetr-l (dsA → dsB),rtdetr-l,dsA → dsB
+Black-Cars-emissions,0.271,0.083,0.128,0.082,0.02,BlackSmoke,yolo11s (dsB → dsA),yolo11s,dsB → dsA
+No Emission,0.792,0.947,0.863,0.919,0.639,NoSmoke,yolo11s (dsB → dsA),yolo11s,dsB → dsA
+White-Car-Emissions,0.316,0.125,0.179,0.076,0.04,WhiteSmoke,yolo11s (dsB → dsA),yolo11s,dsB → dsA
+Black-Cars-emissions,0.337,0.069,0.115,0.08,0.02,BlackSmoke,rtdetr-l (dsB → dsA),rtdetr-l,dsB → dsA
+No Emission,0.609,0.895,0.725,0.922,0.626,NoSmoke,rtdetr-l (dsB → dsA),rtdetr-l,dsB → dsA
+White-Car-Emissions,0.253,0.125,0.167,0.076,0.035,WhiteSmoke,rtdetr-l (dsB → dsA),rtdetr-l,dsB → dsA

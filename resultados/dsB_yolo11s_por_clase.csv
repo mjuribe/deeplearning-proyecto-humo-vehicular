@@ -1,0 +1,4 @@
+clase,precisión,recall,F1,mAP@50,mAP@50-95,cajas en test
+Black-Cars-emissions,0.7489,0.6632,0.7035,0.6685,0.2821,9
+No Emission,0.7751,0.875,0.822,0.8704,0.6301,40
+White-Car-Emissions,0.6813,0.5483,0.6076,0.6655,0.2464,39

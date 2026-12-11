@@ -1,0 +1,5 @@
+corrida,épocas,mejor época,valid mAP50,valid mAP50-95,valid precisión,valid recall
+yolo11s_3clases,68,48,0.564,0.313,0.583,0.561
+yolo11s_3clases_colorsuave,53,33,0.537,0.299,0.555,0.526
+yolo11s,72,52,0.508,0.267,0.479,0.524
+yolo11s_prueba,2,2,0.019,0.005,0.271,0.15

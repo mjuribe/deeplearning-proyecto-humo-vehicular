@@ -1,0 +1,5 @@
+modelo,dataset_train,dataset_test,mAP50,mAP50-95,precision,recall,F1,ms_por_imagen,fecha
+yolo11s,dsA,dsB,0.403,0.248,0.416,0.383,0.399,11.1,2026-12-10 05:18
+rtdetr-l,dsA,dsB,0.393,0.252,0.459,0.449,0.454,41.1,2026-12-10 05:18
+yolo11s,dsB,dsA,0.359,0.233,0.46,0.385,0.419,9.1,2026-12-10 05:18
+rtdetr-l,dsB,dsA,0.359,0.227,0.4,0.363,0.381,41.9,2026-12-10 05:18

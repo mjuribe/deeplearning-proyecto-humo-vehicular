@@ -1,0 +1,5 @@
+modelo,dataset_train,dataset_test,mAP50_alineado,mAP50-95,precision,recall,F1,ms_por_imagen,fecha,mAP50_sin_alinear,mAP50_propio,F1_propio,caida_dominio_mAP50
+yolo11s,dsA,dsB,0.403,0.248,0.416,0.383,0.399,11.1,2026-12-10 05:18,0.033,0.531,0.52,0.128
+rtdetr-l,dsA,dsB,0.393,0.252,0.459,0.449,0.454,41.1,2026-12-10 05:18,0.026,0.568,0.564,0.175
+yolo11s,dsB,dsA,0.359,0.233,0.46,0.385,0.419,9.1,2026-12-10 05:18,0.006,0.735,0.715,0.376
+rtdetr-l,dsB,dsA,0.359,0.227,0.4,0.363,0.381,41.9,2026-12-10 05:18,0.01,0.932,0.875,0.573

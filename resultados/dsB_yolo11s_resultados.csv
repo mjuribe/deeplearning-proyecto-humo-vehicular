@@ -1,0 +1,2 @@
+modelo,dataset,mAP@50,mAP@50-95,precisión,recall,épocas,mejor época,tiempo (min),ms por imagen,quién
+YOLO11s,B,0.7348,0.3862,0.7351,0.6955,100,89,9.5,10.0,Bryan

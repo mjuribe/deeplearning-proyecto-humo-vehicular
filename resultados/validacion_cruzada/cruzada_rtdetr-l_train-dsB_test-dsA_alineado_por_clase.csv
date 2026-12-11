@@ -1,0 +1,4 @@
+clase,precision,recall,F1,mAP50,mAP50-95
+Black-Cars-emissions,0.337,0.069,0.115,0.08,0.02
+No Emission,0.609,0.895,0.725,0.922,0.626
+White-Car-Emissions,0.253,0.125,0.167,0.076,0.035
